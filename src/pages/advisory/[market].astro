@@ -9,6 +9,8 @@ import {
 	EMAIL,
 	MARKETS,
 	SERVICES,
+	formatPrice,
+	pricingPath,
 	sentenceList,
 } from '../../utils/identity';
 
@@ -138,6 +140,11 @@ const breadcrumbSchema = {
 					<dd>{p.value}</dd>
 				</Fragment>
 			))}
+			<dt>Price</dt>
+			<dd>
+				From {formatPrice(market.pricing.oneDay, market.pricing.currency)} a month —
+				<a href={pricingPath(market)}>full pricing for {market.place}</a>
+			</dd>
 		</dl>
 	</section>
 
@@ -193,6 +200,7 @@ const breadcrumbSchema = {
 	<nav aria-labelledby="elsewhere">
 		<h2 id="elsewhere">Elsewhere</h2>
 		<ul class="markets">
+			<li><a href={pricingPath(market)}>Fractional CTO cost in {market.place}</a></li>
 			{others.map((m) => (
 				<li><a href={`/advisory/${m.slug}/`}>Fractional CTO in {m.place}</a></li>
 			))}

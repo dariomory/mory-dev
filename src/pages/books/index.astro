@@ -20,31 +20,17 @@ const booksWithCovers = await Promise.all(
 	})),
 );
 
-const pageTitle = 'Books by Dario Mory — Tech, Leadership & Hidden Systems';
+const pageTitle = 'Books — Dario Mory';
 const description =
-	'Books on technology, power, and the systems behind everyday life — written by engineering leader Dario Mory.';
+	'Books written by Dario Mory on technology, organisations, and Python automation.';
 ---
 <Layout
 	pageTitle={pageTitle}
-	preloadImage="/books-hero.webp"
 	description={description}
 	canonicalPath="/books/"
 >
-	<div class="gif">
-		<div class="raccoon-frame">
-			<span class="frame-loader" aria-hidden="true"></span>
-			<img
-				width="800"
-				height="450"
-				alt="Illustration for the Books page"
-				src="/books-hero.webp"
-				loading="eager"
-				fetchpriority="high"
-				decoding="async"
-			/>
-		</div>
-	</div>
 	<h1>Books</h1>
+	<p class="intro">Two books I’ve written on technology, organisations, and Python automation.</p>
 	{booksWithCovers.length === 0 ? (
 		<p class="empty-state">No books published yet — check back soon.</p>
 	) : (
@@ -65,12 +51,13 @@ const description =
 </Layout>
 <style>
 	h1 {
-		font-size: 1.8em;
-		text-decoration: underline #375a7f;
-		text-decoration-thickness: 4px;
-		text-underline-offset: 6px;
-		margin-top: 0;
-		margin-bottom: 1rem;
+		font-size: 1.75rem;
+		margin: 0 0 0.6rem;
+	}
+
+	.intro {
+		color: #c9b8d8;
+		margin: 0 0 1.4rem;
 	}
 
 	.empty-state {

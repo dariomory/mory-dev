@@ -1,0 +1,251 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Faq from '../../components/Faq.astro';
+import '../../styles/advisory.css';
+import {
+	AVAILABLE,
+	CALENDLY,
+	CURRENCY_NAME,
+	EMAIL,
+	MARKETS,
+	SERVICES,
+	formatPrice,
+	pricingPath,
+} from '../../utils/identity';
+
+/*
+ * One pricing page per market: /advisory/fractional-cto-cost-<region>/.
+ *
+ * The URL is the question, the same way the market pages are built, because the
+ * page ranking third for "fractional CTO Netherlands" is a cost page and this site
+ * had nothing on cost to cite. Prices, benchmarks and questions all come from the
+ * market's `pricing` entry in identity.ts, so the table, the schema, the FAQ and
+ * llms.txt cannot disagree with each other.
+ *
+ * The static prefix in this filename outranks the [market] route beside it, so
+ * the two never compete for a URL.
+ */
+export async function getStaticPaths() {
+	return MARKETS.map((market) => ({
+		params: { region: market.slug.replace(/^fractional-cto-/, '') },
+		props: { market },
+	}));
+}
+
+const { market } = Astro.props;
+const p = market.pricing;
+const price = (n: number) => formatPrice(n, p.currency);
+
+const siteUrl = Astro.site?.href.replace(/\/$/, '') ?? 'https://www.mory.dev';
+const personId = `${siteUrl}/#person`;
+const canonicalPath = pricingPath(market);
+const canonicalUrl = `${siteUrl}${canonicalPath}`;
+const marketPath = `/advisory/${market.slug}/`;
+const others = MARKETS.filter((m) => m.slug !== market.slug);
+
+/* The year keeps the title matching how the question is asked ("fractional CTO
+   cost 2026"), and it is the build year, so it cannot go stale past a deploy. */
+const pageTitle = `Fractional CTO Cost in ${market.place} (${new Date().getFullYear()}) — Dario Mory`;
+const description =
+	`What a fractional CTO costs in ${market.place}: published market rates, and Dario Mory’s `
+	+ `prices from ${price(p.oneDay)} a month for one day a week.`;
+
+const service = (id: string) => SERVICES.find((s) => s.id === id)!;
+const cto = service('fractional-cto');
+
+/* The rows the table and the schema both read. */
+const rows = [
+	{
+		service: cto,
+		offers: [
+			{ label: '1 day a week', amount: p.oneDay, unit: 'month' },
+			{ label: '2 days a week', amount: p.twoDays, unit: 'month' },
+		],
+	},
+	{
+		service: service('fractional-vp-engineering'),
+		offers: [
+			{ label: '1 day a week', amount: p.oneDay, unit: 'month' },
+			{ label: '2 days a week', amount: p.twoDays, unit: 'month' },
+		],
+	},
+	{
+		service: service('advisory-retainer'),
+		offers: [{ label: 'Up to 8 hours a month', amount: p.retainer, unit: 'month' }],
+	},
+	{
+		service: service('consulting'),
+		offers: [{ label: 'Scoped per project', amount: p.dayRate, unit: 'day' }],
+	},
+];
+
+const serviceSchemas = rows.map(({ service: s, offers }) => ({
+	'@context': 'https://schema.org',
+	'@type': 'Service',
+	'@id': `${canonicalUrl}#${s.id}`,
+	name: `${s.name} — ${market.areaName}`,
+	serviceType: s.name,
+	description: s.summary,
+	url: canonicalUrl,
+	provider: { '@id': personId },
+	areaServed: { '@type': 'Place', name: market.areaName },
+	offers: offers.map((o) => ({
+		'@type': 'Offer',
+		name: `${s.name}, ${o.label.toLowerCase()}`,
+		price: o.amount,
+		priceCurrency: p.currency,
+		url: canonicalUrl,
+		priceSpecification: {
+			'@type': 'UnitPriceSpecification',
+			price: o.amount,
+			priceCurrency: p.currency,
+			unitCode: o.unit === 'month' ? 'MON' : 'DAY',
+			unitText: o.unit,
+			valueAddedTaxIncluded: false,
+		},
+	})),
+}));
+
+const pageSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'WebPage',
+	'@id': `${canonicalUrl}#webpage`,
+	url: canonicalUrl,
+	name: pageTitle,
+	description,
+	inLanguage: 'en',
+	about: { '@id': personId },
+};
+
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	'@id': `${canonicalUrl}#faq`,
+	mainEntity: p.faq.map((f) => ({
+		'@type': 'Question',
+		name: f.q,
+		acceptedAnswer: { '@type': 'Answer', text: f.a },
+	})),
+};
+
+const breadcrumbSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Advisory', item: `${siteUrl}/advisory/` },
+		{ '@type': 'ListItem', position: 3, name: market.areaName, item: `${siteUrl}${marketPath}` },
+		{ '@type': 'ListItem', position: 4, name: 'Pricing', item: canonicalUrl },
+	],
+};
+---
+
+<Layout
+	pageTitle={pageTitle}
+	description={description}
+	canonicalPath={canonicalPath}
+	mainClass="advisory"
+	jsonLd={[pageSchema, ...serviceSchemas, faqSchema, breadcrumbSchema]}
+>
+	<h1>Fractional CTO cost in {market.place}</h1>
+
+	{/* The answer first, and no link in it, so whatever lifts one sentence off this
+	    page lifts the whole answer. */}
+	<p class="lede">
+		A fractional CTO in {market.place} typically costs {p.range}. Dario Mory’s fractional CTO
+		engagements cost {price(p.oneDay)} a month for one day a week and {price(p.twoDays)} for two,
+		{p.vat}.
+	</p>
+
+	<p class="status" data-available={String(AVAILABLE)}>
+		<span class="status-dot" aria-hidden="true"></span>
+		{AVAILABLE
+			? <Fragment><strong>Available now</strong> and taking enquiries.</Fragment>
+			: <Fragment><strong>Currently booked</strong> — enquiries still welcome for later in the year.</Fragment>}
+	</p>
+
+	<p class="cta">
+		<a class="cta-go" href={CALENDLY} target="_blank" rel="noopener">Book a call</a>
+		<a class="cta-alt" href={`mailto:${EMAIL}?subject=Pricing%20enquiry`}>{EMAIL}</a>
+	</p>
+
+	<section aria-labelledby="prices">
+		<h2 id="prices">Prices</h2>
+		<div class="table-scroll">
+			<table class="compare">
+				<thead>
+					<tr>
+						<th scope="col">Engagement</th>
+						<th scope="col">Commitment</th>
+						<th scope="col">Price</th>
+					</tr>
+				</thead>
+				<tbody>
+					{rows.map(({ service: s, offers }) =>
+						offers.map((o, i) => (
+							<tr>
+								{i === 0 && (
+									<th scope="row" rowspan={offers.length}>
+										<a href={`/advisory/#${s.id}`}>{s.name}</a>
+									</th>
+								)}
+								<td>{o.label}</td>
+								<td>{price(o.amount)} / {o.unit}</td>
+							</tr>
+						)),
+					)}
+				</tbody>
+			</table>
+		</div>
+		<p>
+			The fractional roles run three months minimum, invoiced monthly in
+			{CURRENCY_NAME[p.currency]}. What each engagement owns, and what you are left holding
+			afterwards, is on <a href="/advisory/">the advisory page</a>.
+		</p>
+	</section>
+
+	<section aria-labelledby="market">
+		<h2 id="market">What fractional CTOs charge in {market.place}</h2>
+		<ul class="deliverables">
+			{p.benchmarks.map((b) => (
+				<li>
+					{b.text} (<a href={b.url} target="_blank" rel="noopener">{b.source}</a>).
+				</li>
+			))}
+		</ul>
+		<p>{p.position}</p>
+	</section>
+
+	<section aria-labelledby="included">
+		<h2 id="included">What the fractional CTO price covers</h2>
+		<ul class="deliverables">
+			{cto.deliverables.map((d) => <li>{d}</li>)}
+		</ul>
+		<p>
+			Who the engagement suits in {market.place}, and the work behind it, is on
+			<a href={marketPath}>Fractional CTO in {market.place}</a>. If the choice is still between a
+			fractional CTO and a full-time hire,
+			<a href="/posts/fractional-cto-vs-vp-engineering/">fractional CTO versus a full-time VP of
+			Engineering</a> works through it.
+		</p>
+	</section>
+
+	<h2 id="questions">Questions</h2>
+	<Faq items={p.faq} />
+
+	<nav aria-labelledby="elsewhere">
+		<h2 id="elsewhere">Prices elsewhere</h2>
+		<ul class="markets">
+			{others.map((m) => (
+				<li>
+					<a href={pricingPath(m)}>Fractional CTO cost in {m.place}</a>
+					<span class="why">From {formatPrice(m.pricing.oneDay, m.pricing.currency)} a month</span>
+				</li>
+			))}
+			<li>
+				<a href={marketPath}>Fractional CTO in {market.place}</a>
+				<span class="why">The engagement, the timezone and the work behind it</span>
+			</li>
+		</ul>
+	</nav>
+</Layout>

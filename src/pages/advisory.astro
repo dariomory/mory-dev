@@ -12,6 +12,8 @@ import {
 	MARKETS,
 	SERVICES,
 	advisoryFaq,
+	formatPrice,
+	pricingPath,
 	sentenceList,
 } from '../utils/identity';
 
@@ -261,9 +263,14 @@ const evidence = [
 		advisory retainers are a few hours a month; consulting work is scoped per project.
 	</p>
 	<p>
-		Rates depend on the scope of the engagement and where the client is — a rate that is right
-		for a US startup is not right for a team in central Europe, so there is no single published
-		number. Ask and you will get one for your situation.
+		Prices are published per market, in local currency:
+		{MARKETS.map((m, i) => (
+			<Fragment>
+				{i > 0 && (i === MARKETS.length - 1 ? ' and ' : ', ')}
+				<a href={pricingPath(m)}>{m.place}</a>
+			</Fragment>
+		))}. A fractional CTO at one day a week starts at
+		{formatPrice(MARKETS[0].pricing.oneDay, MARKETS[0].pricing.currency)} a month.
 	</p>
 
 	{/* The per-market pages. The citation export for 2026-09-10 showed the pages

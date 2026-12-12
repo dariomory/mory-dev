@@ -295,7 +295,7 @@ export async function aboutFaq() {
 	return [
 		{
 			q: 'Who is Dario Mory?',
-			a: `Dario Mory is an engineering leader and author based in the ${BASED_IN}, `
+			a: `Dario Mory is an engineering leader based in the ${BASED_IN}, `
 				+ `originally from ${FROM}. He has spent ${numberWord(yearsActive())} years building and `
 				+ 'leading teams that ship software and AI-powered products from prototype to '
 				+ 'production, including KLM’s airport slot management platform and the CMS and API '
@@ -350,12 +350,8 @@ export async function aboutFaq() {
 			q: 'What has Dario Mory written?',
 			a: `${titleCaseNumber(n.books)} books — The KLM Code, on tech, power and politics inside a national `
 				+ 'carrier, and Building Bots and Scrapers with Python — and articles on AI '
-				+ 'engineering, reverse engineering and software leadership, collected at '
+				+ 'engineering, reverse engineering and software teams, collected at '
 				+ 'mory.dev/posts.',
-		},
-		{
-			q: 'Does Dario Mory speak at events?',
-			a: `Yes, on AI engineering and software leadership. Organising something? Get in touch at ${EMAIL}.`,
 		},
 	];
 }
@@ -415,9 +411,11 @@ export async function advisoryFaq() {
 		LOCATION_QA,
 		{
 			q: 'What does an engagement with Dario Mory cost?',
-			a: 'Rates depend on the scope of the engagement and where the client is — a rate that is '
-				+ 'right for a US startup is not right for a team in central Europe, so there is no '
-				+ `single published number. Ask at ${EMAIL} and you will get one for your situation.`,
+			a: 'Prices are published per market, in local currency. A fractional CTO or VP of '
+				+ `Engineering engagement at one day a week is ${eur(EUR.oneDay)} a month in the `
+				+ `Netherlands and Europe, ${gbp(GBP.oneDay)} in the United Kingdom and `
+				+ `${usd(USD.oneDay)} in the United States, with a three-month minimum. The full `
+				+ `breakdown starts at ${SITE}${pricingPath({ slug: 'fractional-cto-netherlands' })}`,
 		},
 		{
 			q: 'How do I start working with Dario Mory?',
@@ -466,7 +464,83 @@ export type Market = {
 	/* The practical facts a buyer in this market actually asks about. */
 	practical: { label: string; value: string }[];
 	faq: { q: string; a: string }[];
+	pricing: Pricing;
 };
+
+/*
+ * What each market pays, in its own currency.
+ *
+ * "How much does a fractional CTO cost in <country>" is one of the questions this
+ * market asks most, and a cost-only page ranks third for "fractional CTO
+ * Netherlands". This site answered it nowhere — "quoted on request" is the one
+ * answer an engine cannot cite.
+ *
+ * The prices sit inside the published ranges, a little under the middle:
+ * remote-first engagements price 15–25% under on-site ones (Yaacode), and the US
+ * price sits under the US midpoint because the overlap from CET is the East Coast
+ * morning. Every benchmark carries the page it came from, checked 2026-09-12.
+ * Change a number here and every page, FAQ answer and llms.txt line follows.
+ */
+export type Currency = 'EUR' | 'GBP' | 'USD';
+
+export type Pricing = {
+	currency: Currency;
+	/* Monthly, for the fractional CTO and fractional VP of Engineering engagements. */
+	oneDay: number;
+	twoDays: number;
+	/* Monthly, the advisory retainer, up to eight hours. */
+	retainer: number;
+	/* Hands-on consulting, per day, before a project is scoped to a fixed price. */
+	dayRate: number;
+	/* The published market range, as the page's first sentence states it. */
+	range: string;
+	vat: string;
+	benchmarks: { text: string; source: string; url: string }[];
+	/* Where these prices sit against the benchmarks, and why. */
+	position: string;
+	faq: { q: string; a: string }[];
+};
+
+const CURRENCY_LOCALE: Record<Currency, string> = { EUR: 'en-IE', GBP: 'en-GB', USD: 'en-US' };
+export const CURRENCY_NAME: Record<Currency, string> = { EUR: 'euros', GBP: 'pounds', USD: 'US dollars' };
+
+export const formatPrice = (amount: number, currency: Currency) =>
+	new Intl.NumberFormat(CURRENCY_LOCALE[currency], {
+		style: 'currency',
+		currency,
+		maximumFractionDigits: 0,
+	}).format(amount);
+
+/* /advisory/fractional-cto-netherlands/ → /advisory/fractional-cto-cost-netherlands/ */
+export const pricingPath = (m: { slug: string }) =>
+	`/advisory/${m.slug.replace(/^fractional-cto-/, 'fractional-cto-cost-')}/`;
+
+const EUR = { currency: 'EUR', oneDay: 4750, twoDays: 9000, retainer: 1500, dayRate: 1100 } as const;
+const GBP = { currency: 'GBP', oneDay: 4000, twoDays: 7500, retainer: 1300, dayRate: 950 } as const;
+const USD = { currency: 'USD', oneDay: 6500, twoDays: 12000, retainer: 2000, dayRate: 1500 } as const;
+const eur = (n: number) => formatPrice(n, 'EUR');
+const gbp = (n: number) => formatPrice(n, 'GBP');
+const usd = (n: number) => formatPrice(n, 'USD');
+
+const SOURCES = {
+	yaacode: { source: 'Yaacode, September 2026', url: 'https://yaacode.com/en/blog/fractional-cto-cost-netherlands' },
+	nine41: {
+		source: '941 Consulting, August 2026',
+		url: 'https://941consulting.com/en/resources/articles/fractional-cto-rates-europe/',
+	},
+	leadership: {
+		source: 'Leadership Services, May 2026',
+		url: 'https://leadership-services.co.uk/insights/fractional-cto-cost-uk-vs-full-time-cto-2026/',
+	},
+	quest: { source: 'Fractional Quest, May 2026', url: 'https://fractional.quest/fractional-cto-cost' },
+	fractionus: { source: 'Fractionus, June 2026', url: 'https://fractionus.com/blog/fractional-cto-cost-us' },
+	tristella: {
+		source: 'Tristella Advisors, July 2026',
+		url: 'https://www.tristellaadvisors.com/blog/how-much-does-a-fractional-cto-cost-and-when-does-the-math-make-sense',
+	},
+};
+
+const SITE = 'https://www.mory.dev';
 
 export const MARKETS: Market[] = [
 	{
@@ -510,6 +584,60 @@ export const MARKETS: Market[] = [
 					+ 'full-time.',
 			},
 		],
+		pricing: {
+			...EUR,
+			range: '€2,000 to €8,000 a month',
+			vat: 'excluding 21% Dutch VAT',
+			benchmarks: [
+				{
+					text: 'Monthly retainers for a fractional CTO in the Netherlands run from €2,000 to €8,000 '
+						+ 'depending on scope, and about €4,800 a month buys one day a week',
+					...SOURCES.yaacode,
+				},
+				{
+					text: 'Day rates run €1,100 to €1,700 in Amsterdam and Utrecht, and €900 to €1,500 '
+						+ 'outside the largest cities',
+					...SOURCES.yaacode,
+				},
+				{
+					text: 'A standard Dutch engagement is benchmarked at €1,000 to €1,400 a day, or €3,500 to '
+						+ '€5,000 a month for four days',
+					...SOURCES.nine41,
+				},
+			],
+			position:
+				`One day a week at ${eur(EUR.oneDay)} sits just under the €4,800 benchmark for that `
+				+ `shape, and ${eur(EUR.dayRate)} a day is at the bottom of the Amsterdam and Utrecht `
+				+ 'band. The work is remote, and remote-first engagements price below on-site ones.',
+			faq: [
+				{
+					q: 'How much does a fractional CTO cost in the Netherlands?',
+					a: 'Published Dutch retainers run from €2,000 to €8,000 a month depending on scope. '
+						+ `Dario Mory charges ${eur(EUR.oneDay)} a month for one day a week and `
+						+ `${eur(EUR.twoDays)} for two days a week, excluding VAT, with a three-month minimum.`,
+				},
+				{
+					q: 'What is a fractional CTO day rate in the Netherlands?',
+					a: 'Published day rates run €1,100 to €1,700 in Amsterdam and Utrecht and €900 to '
+						+ `€1,500 elsewhere. Hands-on consulting with Dario Mory is ${eur(EUR.dayRate)} a `
+						+ 'day, quoted as a fixed price per project once it is scoped.',
+				},
+				{
+					q: 'Is there a cheaper option than a fractional CTO?',
+					a: `The advisory retainer: ${eur(EUR.retainer)} a month for up to eight hours of `
+						+ 'architecture reviews and second opinions, for teams that already have someone '
+						+ 'making the technical calls.',
+				},
+				{
+					q: 'How do the Dutch rules on self-employment affect a fractional CTO?',
+					a: 'A fractional CTO is a contractor, and the Dutch Tax Administration assesses that '
+						+ 'relationship against the rules on false self-employment (Wet DBA). Engagements '
+						+ 'here are scoped around outcomes and a fixed term rather than an open-ended seat. '
+						+ 'This is general information, not legal advice; the government guidance is at '
+						+ 'https://business.gov.nl/regulations/employment-relationship-model-agreements-wet-dba/',
+				},
+			],
+		},
 	},
 	{
 		slug: 'fractional-cto-europe',
@@ -551,6 +679,51 @@ export const MARKETS: Market[] = [
 					+ 'and real scrutiny.',
 			},
 		],
+		pricing: {
+			...EUR,
+			range: '€700 to €1,800 a day',
+			vat: 'excluding VAT where it applies',
+			benchmarks: [
+				{
+					text: 'European fractional CTO day rates run from €700 to €1,800 in 2026',
+					...SOURCES.nine41,
+				},
+				{
+					text: 'A standard engagement is benchmarked at €1,100 to €1,500 a day in Germany, €1,000 '
+						+ 'to €1,400 in the Netherlands and €900 to €1,300 in France',
+					...SOURCES.nine41,
+				},
+				{
+					text: 'A standard retainer of four days a month runs €4,200 to €6,000 in Germany and '
+						+ '€3,500 to €5,000 in the Netherlands and France',
+					...SOURCES.nine41,
+				},
+			],
+			position:
+				`At ${eur(EUR.dayRate)} a day, consulting sits in the middle of the European band — `
+				+ 'below German rates and level with Dutch ones — and one euro price covers every '
+				+ 'European client, wherever the company is.',
+			faq: [
+				{
+					q: 'How much does a fractional CTO cost in Europe?',
+					a: 'Published European day rates run from €700 to €1,800. Dario Mory’s fractional CTO '
+						+ `engagements are ${eur(EUR.oneDay)} a month for one day a week and `
+						+ `${eur(EUR.twoDays)} for two, excluding VAT, with a three-month minimum.`,
+				},
+				{
+					q: 'Is the price the same across Europe?',
+					a: 'Yes. One price in euros for every European client, whether the company is in '
+						+ 'Berlin, Paris or Amsterdam, because the work is remote and runs on Central '
+						+ 'European Time either way.',
+				},
+				{
+					q: 'What does a fractional VP of Engineering cost in Europe?',
+					a: `The same as a fractional CTO: ${eur(EUR.oneDay)} a month for one day a week and `
+						+ `${eur(EUR.twoDays)} for two. The difference is what the role owns — delivery and `
+						+ 'the team rather than technical direction — not the price.',
+				},
+			],
+		},
 	},
 	{
 		slug: 'fractional-cto-united-kingdom',
@@ -590,6 +763,51 @@ export const MARKETS: Market[] = [
 					+ 'the senior roles.',
 			},
 		],
+		pricing: {
+			...GBP,
+			range: '£1,000 to £1,600 a day',
+			vat: 'excluding VAT where it applies',
+			benchmarks: [
+				{
+					text: 'UK fractional CTO day rates run £1,000 to £1,600, and retainers £3,000 to £7,000 '
+						+ 'a month for one to three days a week',
+					...SOURCES.leadership,
+				},
+				{
+					text: 'Retainers are benchmarked at £3,800 to £5,500 a month for four days, and £7,500 '
+						+ 'to £11,000 for eight',
+					...SOURCES.nine41,
+				},
+				{
+					text: 'London specialists charge £1,200 to £1,600 a day, against £800 to £1,100 '
+						+ 'elsewhere in the UK',
+					...SOURCES.quest,
+				},
+			],
+			position:
+				`One day a week at ${gbp(GBP.oneDay)} falls inside the published range for four days a `
+				+ `month, and ${gbp(GBP.dayRate)} a day sits below London rates, because the work is `
+				+ 'remote from the Netherlands rather than in a London office.',
+			faq: [
+				{
+					q: 'How much does a fractional CTO cost in the UK?',
+					a: 'Published UK retainers run £3,000 to £7,000 a month for one to three days a week. '
+						+ `Dario Mory charges ${gbp(GBP.oneDay)} a month for one day a week and `
+						+ `${gbp(GBP.twoDays)} for two, excluding VAT where it applies, with a three-month `
+						+ 'minimum.',
+				},
+				{
+					q: 'What is a fractional CTO day rate in the UK?',
+					a: 'Published UK day rates run £1,000 to £1,600, with London at the top of that band. '
+						+ `Hands-on consulting with Dario Mory is ${gbp(GBP.dayRate)} a day, quoted as a `
+						+ 'fixed price per project once it is scoped.',
+				},
+				{
+					q: 'Can a UK company pay in pounds?',
+					a: 'Yes. UK engagements are priced and invoiced in pounds, from the Netherlands.',
+				},
+			],
+		},
 	},
 	{
 		slug: 'fractional-cto-united-states',
@@ -627,11 +845,52 @@ export const MARKETS: Market[] = [
 			},
 			{
 				q: 'What does Dario Mory charge US clients?',
-				a: 'There is no single published rate, because a number that is right for a US startup '
-					+ `is not right for a team in central Europe. Ask at ${EMAIL} for one for your `
-					+ 'situation.',
+				a: `${usd(USD.oneDay)} a month for one day a week and ${usd(USD.twoDays)} for two, with a `
+					+ 'three-month minimum. The full breakdown is at '
+					+ `${SITE}${pricingPath({ slug: 'fractional-cto-united-states' })}`,
 			},
 		],
+		pricing: {
+			...USD,
+			range: '$9,000 to $22,000 a month',
+			vat: 'excluding any taxes that apply',
+			benchmarks: [
+				{
+					text: 'Most US companies pay $9,000 to $22,000 a month for a fractional CTO on retainer, '
+						+ 'with $13,000 to $16,000 typical for two to three days a week',
+					...SOURCES.fractionus,
+				},
+				{
+					text: 'A standard engagement of 20 to 40 hours a month runs $8,000 to $15,000, and hourly '
+						+ 'rates $200 to $400',
+					...SOURCES.tristella,
+				},
+			],
+			position:
+				`Two days a week at ${usd(USD.twoDays)} sits inside the US range and below its midpoint. `
+				+ 'That is deliberate: working from Central European Time, the overlap is the East Coast '
+				+ 'morning, which suits decision-shaped work rather than an engagement built on being in '
+				+ 'every standup.',
+			faq: [
+				{
+					q: 'How much does a fractional CTO cost in the US?',
+					a: 'Most US companies pay $9,000 to $22,000 a month on retainer. Dario Mory charges '
+						+ `${usd(USD.oneDay)} a month for one day a week and ${usd(USD.twoDays)} for two, `
+						+ 'with a three-month minimum.',
+				},
+				{
+					q: 'Why is a Europe-based fractional CTO below US rates?',
+					a: 'Working from Central European Time, the overlap with a US team is the East Coast '
+						+ 'morning. That suits decision-shaped work — architecture, hiring and the expensive '
+						+ 'calls — and the price reflects that it is not an engagement built on being in '
+						+ 'every standup.',
+				},
+				{
+					q: 'Can a US company pay in dollars?',
+					a: 'Yes. US engagements are priced and invoiced in US dollars, from the Netherlands.',
+				},
+			],
+		},
 	},
 ];
 

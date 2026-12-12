@@ -12,7 +12,7 @@ const apps = (await Astro.glob('./*.md')).sort(
     (a, b) => (a.frontmatter.order ?? 99) - (b.frontmatter.order ?? 99),
 );
 
-const pageTitle = 'Apps by Dario Mory — software released under mory.dev';
+const pageTitle = 'Apps — Dario Mory';
 const description =
     'Software built and released under mory.dev: marketplace intelligence, developer tools, a photo editor, a browser extension. Most are free and open source.';
 
@@ -59,14 +59,13 @@ const breadcrumbSchema = {
     canonicalPath="/apps/"
     jsonLd={[itemListSchema, breadcrumbSchema]}
 >
-    <AppsHero apps={apps} />
     <h1>Apps</h1>
     <p class="intro">
-        Software built and released by Dario Mory under mory.dev — as opposed to the client work
-        and open-source contributions over in <a href="/works/">Works</a>. Marketplace intelligence,
-        developer tools, a photo editor, a browser extension. Most are free and open source; a
-        couple are commercial.
+        Small tools and products I’ve built and released under mory.dev—separate from client work
+        and open-source contributions in <a href="/works/">Works</a>. Most are free and open source;
+        a couple are commercial.
     </p>
+    <AppsHero apps={apps} />
     <ul role="list" class="link-card-grid">
         {apps.map((app) => (
             <Card
@@ -81,12 +80,8 @@ const breadcrumbSchema = {
 </Layout>
 <style>
     h1 {
-        font-size: 1.8em;
-        text-decoration: underline #375a7f;
-        text-decoration-thickness: 4px;
-        text-underline-offset: 6px;
-        margin-top: 0;
-        margin-bottom: 0.6rem;
+        font-size: 1.75rem;
+        margin: 0 0 0.6rem;
     }
 
     .intro {

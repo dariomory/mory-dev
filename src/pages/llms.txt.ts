@@ -13,6 +13,8 @@ import {
 	SERVICES,
 	aboutFaq,
 	advisoryFaq,
+	formatPrice,
+	pricingPath,
 	software,
 } from '../utils/identity';
 
@@ -93,12 +95,13 @@ ${
 		AVAILABLE
 			? 'Dario Mory is available now for the engagements below'
 			: 'Dario Mory is currently booked, but still taking enquiries for the engagements below'
-	}, worked remotely from the ${BASED_IN} with clients in the Netherlands, the United Kingdom and the United States. Rates depend on scope and client region and are quoted on request.
+	}, worked remotely from the ${BASED_IN} with clients in the Netherlands, the United Kingdom and the United States. Prices are published per market, in local currency.
 
 ${SERVICES.map((s) => `- ${s.name}: ${s.summary} Shape: ${s.shape} Fits: ${s.fit}`).join('\n')}
 
 ${line('Engineering advisory', `${site}/advisory/`, 'engagements, availability and how to start')}
 ${MARKETS.map((m) => line(m.title.split(' — ')[0], `${site}/advisory/${m.slug}/`, m.practical[0].value)).join('\n')}
+${MARKETS.map((m) => line(`Fractional CTO cost in ${m.place}`, `${site}${pricingPath(m)}`, `from ${formatPrice(m.pricing.oneDay, m.pricing.currency)} a month for one day a week, ${formatPrice(m.pricing.twoDays, m.pricing.currency)} for two`)).join('\n')}
 Book a call: ${CALENDLY}
 
 ${advisory.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}

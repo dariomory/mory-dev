@@ -13,9 +13,11 @@ html {
 }
 
 body {
-    max-width: 448px;
+    max-width: 560px;
     margin: 0 auto;
-    text-align: justify;
+    padding: 0 1.25rem;
+    box-sizing: border-box;
+    text-align: left;
 }
 
 /*
@@ -30,19 +32,19 @@ body::before {
     z-index: -2;
     pointer-events: none;
     background:
-        /* Soft spotlight over the content column, so the eye starts at the hero */
-        radial-gradient(620px 380px at 50% 0%,
-            rgba(253, 235, 243, 0.05), rgba(253, 235, 243, 0) 72%),
-        /* Vignette: lets the wide empty margins fall away and the column read as lit */
+        /* Soft spotlight over the content column */
+        radial-gradient(680px 380px at 50% 0%,
+            rgba(253, 235, 243, 0.035), rgba(253, 235, 243, 0) 72%),
+        /* Gentle vignette */
         radial-gradient(120% 92% at 50% 38%,
-            rgba(12, 12, 20, 0) 42%, rgba(12, 12, 20, 0.55) 100%),
-        /* Ambient tints, pulled back so they colour the light instead of washing it */
+            rgba(12, 12, 20, 0) 48%, rgba(12, 12, 20, 0.45) 100%),
+        /* Subtle ambient tints */
         radial-gradient(1000px 520px at 18% -10%,
-            rgba(88, 73, 102, 0.32), rgba(88, 73, 102, 0) 62%),
+            rgba(88, 73, 102, 0.22), rgba(88, 73, 102, 0) 62%),
         radial-gradient(820px 460px at 88% -14%,
-            rgba(55, 90, 127, 0.24), rgba(55, 90, 127, 0) 62%),
+            rgba(55, 90, 127, 0.16), rgba(55, 90, 127, 0) 62%),
         radial-gradient(720px 560px at 50% 112%,
-            rgba(120, 194, 173, 0.06), rgba(120, 194, 173, 0) 62%);
+            rgba(120, 194, 173, 0.045), rgba(120, 194, 173, 0) 62%);
 }
 
 body::after {
@@ -56,106 +58,58 @@ body::after {
 }
 
 /* Headings */
-h1, h2 {
+h1 {
     font-family: 'Pacifico', cursive;
     font-weight: normal;
-}
-
-h1 {
-    font-size: 2.2em;
+    font-size: 2rem;
+    line-height: 1.25;
     margin: 0;
+    color: #fdebf3;
 }
 
 h2 {
-    text-decoration: underline #375a7f;
-    text-decoration-thickness: 4px;
-    text-underline-offset: 6px;
-    font-size: 1.8em;
-    margin-top: 1.25rem;
-    margin-bottom: 0;
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.01em;
+    color: #fdebf3;
+    margin-top: 2.25rem;
+    margin-bottom: 0.6rem;
 }
 
 main > .gif + h2,
 .link-card-grid + h2 {
-    margin-top: 0;
+    margin-top: 1.5rem;
 }
 
 /* Paragraphs */
 p {
     font-family: 'Josefin Sans', sans-serif;
-    font-size: 0.95em;
-    hyphens: auto;
-    line-height: 1.5;
-    text-indent: 1em;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: rgba(253, 235, 243, 0.88);
+    text-indent: 0;
+    margin: 0.85rem 0;
 }
 
 
-/* Gifs */
+/* Media container */
 .gif {
-    margin: 10px 0 0 0;
+    margin: 0 0 1.75rem 0;
     text-align: center;
 }
 
 .raccoon-frame {
-    --frame-w: 4px;
     box-sizing: border-box;
-    border-radius: 3px;
+    border-radius: 12px;
     display: block;
     width: 100%;
     max-width: 100%;
     aspect-ratio: 16 / 9;
-    margin: 1.75rem 0 2rem;
+    margin: 0 0 1.75rem;
     position: relative;
-    /*
-     * Antique brass fillet. A conic sweep gives each of the four rails its own
-     * tone with mitred corners: lit from the top-left, darkest at bottom-right.
-     * (A linear gradient can't do this — it shades diagonally across the whole box.)
-     * The tonal range is kept narrow on purpose — enough to read as metal, not
-     * enough to compete with the artwork.
-     */
-    border: var(--frame-w) solid transparent;
-    background:
-        conic-gradient(from 315deg at 50% 50%,
-            #ac9569 0deg,
-            #c9b184 45deg,
-            #a08a60 90deg,
-            #7e6c4a 135deg,
-            #6b5b3f 180deg,
-            #766446 225deg,
-            #857152 270deg,
-            #a89066 315deg,
-            #ac9569 360deg) border-box;
-    /* Contact shadow + cast shadow, so the frame sits on the page instead of floating */
-    box-shadow:
-        0 1px 3px rgba(0, 0, 0, 0.3),
-        0 10px 24px -12px rgba(0, 0, 0, 0.45);
-}
-
-/*
- * Profile lines are 1px each at this width. The molding is only 4px, so a 2px
- * lip plus a 2px liner would cover the brass completely and leave no metal.
- */
-.raccoon-frame::before {
-    content: "";
-    position: absolute;
-    inset: calc(-1 * var(--frame-w));
-    border-radius: inherit;
-    box-shadow: inset 0 0 0 1px rgba(255, 248, 224, 0.26);
-    pointer-events: none;
-    z-index: 1;
-}
-
-/* Inner profile: dark liner against the artwork, then a soft vignette */
-.raccoon-frame::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 1px;
-    box-shadow:
-        inset 0 0 0 1px rgba(38, 30, 12, 0.55),
-        inset 0 0 12px rgba(0, 0, 0, 0.16);
-    pointer-events: none;
-    z-index: 1;
+    border: 1px solid rgba(253, 235, 243, 0.1);
+    overflow: hidden;
 }
 
 .raccoon-frame img {
@@ -166,22 +120,22 @@ p {
     object-fit: cover;
     object-position: center;
     display: block;
-    border-radius: 2px;
 }
 
 /* Navigation Bar */
 .nav-bar {
     display: grid;
-    /* auto sizes the brand to its text, leaving the rest for the links; 1fr 1fr
-       left too little room for a fourth item plus its emphasis dot at 448px. */
     grid-template-columns: auto 1fr;
     align-items: center;
-    margin-top: 0.8rem;
+    gap: 0.75rem;
+    margin: 1.25rem 0 2.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(253, 235, 243, 0.08);
 }
 
-.title-link, .nav-links {
+.title-link {
     font-family: 'Pacifico', cursive;
-    font-size: 1.1rem;
+    font-size: 1.15rem;
 }
 
 .title-link a, .nav-links a {
@@ -190,135 +144,30 @@ p {
 }
 
 .title-link a:hover, .nav-links a:hover {
-    text-decoration: underline #78c2ad;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
+    color: #78c2ad;
 }
 
 .nav-links {
     font-family: 'Josefin Sans', sans-serif;
-    font-size: 0.95rem;
-    /* Flex so items align on their centres. Baseline alignment is what put the
-       Apps hologram and the About glyph on different lines from the words. */
+    font-size: 0.92rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
     align-items: center;
-    margin-right: -0.55rem;
+    gap: 0.15rem;
+    margin-right: -0.45rem;
 }
 
 .nav-links a {
     display: inline-block;
-    padding: 0.5rem 0.55rem;
-    margin: 0 2px;
-    transition: color 0.2s ease;
+    padding: 0.4rem 0.5rem;
+    color: rgba(253, 235, 243, 0.76);
+    transition: color 0.18s ease;
 }
 
+.nav-links a:hover,
 .nav-links a[aria-current="page"] {
     color: #78c2ad;
-}
-
-/* Emphasis mark on the Apps link. Deliberately a shape, not a colour: #78c2ad is
-   the aria-current tint above, so colouring the label would fake an active state
-   on every page. A hexagonal wireframe globe turning on its axis — the same
-   holographic language as the panel on /apps/. */
-.nav-holo {
-    display: inline-block;
-    width: 16px;
-    height: 16px;
-    margin-right: 0.28em;
-    vertical-align: -0.22em;
-    overflow: visible;          /* let the glow spill past the viewBox */
-    fill: none;
-    stroke: #78c2ad;
-    stroke-linejoin: round;
-    filter: drop-shadow(0 0 2px rgba(120, 194, 173, 0.75));
-    animation: holo-flicker 7s linear infinite;
-}
-
-/*
- * Nothing static in here at all. A fixed outline is the heaviest mark on screen
- * and the eye locks onto it as a cage with something moving inside; latitude
- * lines read as a planet rather than an atom. So the three rings carry the
- * whole shape: one is always at 0.87 width or more, and the hexagon's top and
- * bottom vertices sit on the spin axis, so all three converge there the way
- * orbitals meet at the poles.
- */
-
-/* Nucleus — hexagonal like everything else, breathing on its own slower beat */
-.holo-core {
-    fill: #d9fff4;
-    stroke: none;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: holo-core 2.4s ease-in-out infinite;
-}
-
-@keyframes holo-core {
-    0%, 100% { opacity: 0.7; transform: scale(0.8); }
-    50%      { opacity: 1;   transform: scale(1.15); }
-}
-
-/*
- * A bulb on its way out: mostly lit, with short irregular brownouts at
- * uneven intervals. Evenly spaced dips would read as a pulse, not a fault —
- * the arrhythmia is the whole effect.
- */
-@keyframes holo-flicker {
-    0%, 2%    { opacity: 1; }
-    3%        { opacity: 0.4; }
-    4%        { opacity: 1; }
-    5%        { opacity: 0.65; }
-    7%, 40%   { opacity: 1; }
-    41%       { opacity: 0.3; }
-    42%       { opacity: 0.85; }
-    43%       { opacity: 0.45; }
-    45%, 73%  { opacity: 1; }
-    74%       { opacity: 0.55; }
-    76%, 100% { opacity: 1; }
-}
-
-/*
- * A wireframe globe is read almost entirely from meridian width: three copies
- * of the shell, squashed horizontally out of phase with each other. Nothing is
- * filled and every stroke is translucent, so the far side shows through the
- * near side on its own — that is the x-ray quality, no depth trickery needed.
- */
-.holo-meridians polygon {
-    stroke-width: 1.5;
-    opacity: 0.8;
-    /* fill-box, not view-box: view-box puts the reference box at the origin of
-       the viewBox coordinate system, so with a -12 -12 24 24 viewBox "center"
-       resolves to (12,12) — the lower-right corner, and the meridians swing out
-       to the right instead of spinning. fill-box scales each polygon about its
-       own bounding-box centre, which is the globe's axis whatever the viewBox. */
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: holo-spin 6s linear infinite;
-}
-
-/* Negative delays phase the three meridians a third of a turn apart */
-.holo-meridians polygon:nth-child(2) {
-    animation-delay: -2s;
-}
-
-.holo-meridians polygon:nth-child(3) {
-    animation-delay: -4s;
-}
-
-/*
- * Width follows cos(theta) while theta advances steadily, so speed follows
- * sin(theta): slowest at full width, fastest sweeping through edge-on. Hence
- * ease-in away from a face and ease-out back into one — a plain ease-in-out
- * would brake into edge-on, which is exactly backwards and reads as wobble.
- * 0.06 rather than 0 keeps a hairline visible when edge-on.
- */
-@keyframes holo-spin {
-    0%   { transform: scaleX(1);    animation-timing-function: ease-in; }
-    25%  { transform: scaleX(0.06); animation-timing-function: ease-out; }
-    50%  { transform: scaleX(-1);   animation-timing-function: ease-in; }
-    75%  { transform: scaleX(0.06); animation-timing-function: ease-out; }
-    100% { transform: scaleX(1); }
 }
 
 a:focus-visible {
@@ -330,23 +179,25 @@ a:focus-visible {
 /* Footer */
 .foot-btn {
     display: flex;
-    padding: 10px;
-    height: 20px;
-    width: 20px;
+    padding: 9px;
+    height: 18px;
+    width: 18px;
     border-radius: 50%;
-    border: 2px solid #fdebf3;
-    color: #fdebf3;
+    border: 1px solid rgba(253, 235, 243, 0.2);
+    color: rgba(253, 235, 243, 0.72);
+    transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .foot-btn:hover {
     border-color: #78c2ad;
+    color: #78c2ad;
 }
 
 /* Icon glyphs: CSS masks tinted with currentColor (works in all browsers, theme-aware) */
 .foot-btn > span {
     display: block;
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     background-color: currentColor;
     -webkit-mask-position: center;
     mask-position: center;
@@ -394,8 +245,8 @@ a:focus-visible {
 /* Card listing */
 .link-card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(24ch, 1fr));
-    gap: 1.5rem 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.15rem;
     padding: 0;
     margin: 1rem 0 2rem 0;
 }
@@ -569,16 +420,22 @@ main > ul.link-card-grid:last-of-type {
 /* Media Query */
 @media only screen and (max-width: 600px) {
     body {
-        width: 320px;
+        width: auto;
         padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+        padding-inline: 1.15rem;
     }
 
     main {
-        padding-top: 0.75rem;
+        padding-top: 0.25rem;
     }
 
     .nav-bar {
-        display: block;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0.5rem 0 1.75rem;
+        padding-bottom: 0.85rem;
     }
 
     .title-link {
@@ -588,18 +445,14 @@ main > ul.link-card-grid:last-of-type {
     .nav-links {
         justify-content: center;
         margin-right: 0;
+        gap: 0.1rem;
     }
 
     .nav-links a {
         display: inline-flex;
         align-items: center;
-        /* The Apps link leads with the SVG, so as an inline-flex box it takes its
-           baseline from that icon rather than from text — which lifts it above the
-           other three. All four boxes are the same height, so centre them instead. */
-        vertical-align: middle;
-        min-height: 44px;
-        padding: 0 0.5rem;
-        margin: 0 4px;
+        min-height: 40px;
+        padding: 0 0.45rem;
     }
 
     /* Footer: min 44×44px tap target (iOS HIG), icon centered inside */
@@ -616,8 +469,8 @@ main > ul.link-card-grid:last-of-type {
 
     footer .foot-btn > span {
         display: block;
-        width: 20px;
-        height: 20px;
+        width: 18px;
+        height: 18px;
         flex-shrink: 0;
     }
 }

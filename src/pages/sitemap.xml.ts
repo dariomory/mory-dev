@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { MARKETS } from '../utils/identity';
+import { MARKETS, pricingPath } from '../utils/identity';
 
 function slugFromPath(path: string): string {
 	const filename = path.split(/[/\\]/).pop() ?? path;
@@ -52,6 +52,7 @@ export async function GET(context: { site: URL }) {
 		/* The per-market advisory pages are generated from MARKETS, so listing them
 		   by hand here would be a second list to forget to update. */
 		...MARKETS.map((m) => urlEntry(toUrl(site, `/advisory/${m.slug}/`))),
+		...MARKETS.map((m) => urlEntry(toUrl(site, pricingPath(m)))),
 		urlEntry(toUrl(site, '/apps/')),
 		urlEntry(toUrl(site, '/works/')),
 		urlEntry(toUrl(site, '/books/')),

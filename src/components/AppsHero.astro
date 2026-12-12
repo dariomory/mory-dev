@@ -88,6 +88,7 @@ const straight = links.filter((l) => !l.diag);
     .apps-holo {
         --plate: clamp(44px, 11vw, 54px);
         overflow: hidden;
+        border-color: rgba(120, 194, 173, 0.18);
     }
 
     .holo-floor,
@@ -118,13 +119,13 @@ const straight = links.filter((l) => !l.diag);
         bottom: -12%;
         height: 130%;
         background-image:
-            repeating-linear-gradient(to right, rgba(120, 194, 173, 0.20) 0 1px, transparent 1px 44px),
-            repeating-linear-gradient(to bottom, rgba(120, 194, 173, 0.20) 0 1px, transparent 1px 44px);
+            repeating-linear-gradient(to right, rgba(120, 194, 173, 0.12) 0 1px, transparent 1px 44px),
+            repeating-linear-gradient(to bottom, rgba(120, 194, 173, 0.12) 0 1px, transparent 1px 44px);
         transform: perspective(300px) rotateX(64deg);
         transform-origin: 50% 100%;
         -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 42%, #000 100%);
         mask-image: linear-gradient(to bottom, transparent 0%, #000 42%, #000 100%);
-        animation: holo-drift 5s linear infinite;
+        animation: holo-drift 12s linear infinite;
     }
 
     /* Only the horizontal rails scroll, by exactly one cell, so it loops seamlessly */
@@ -203,11 +204,11 @@ const straight = links.filter((l) => !l.diag);
         box-sizing: border-box;
         padding: 6px;
         border-radius: 12px;
-        background: rgba(120, 194, 173, 0.07);
-        border: 1px solid rgba(120, 194, 173, 0.28);
-        box-shadow: 0 0 12px rgba(120, 194, 173, 0.18), inset 0 0 10px rgba(120, 194, 173, 0.06);
-        transition: background-color 0.25s ease, border-color 0.25s ease,
-                    box-shadow 0.25s ease, transform 0.25s ease;
+        background: rgba(120, 194, 173, 0.05);
+        border: 1px solid rgba(120, 194, 173, 0.22);
+        box-shadow: 0 0 8px rgba(120, 194, 173, 0.1);
+        transition: background-color 0.22s ease, border-color 0.22s ease,
+                    box-shadow 0.22s ease, transform 0.22s ease;
     }
 
     /*

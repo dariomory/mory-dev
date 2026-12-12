@@ -18,18 +18,21 @@ const year = new Date().getFullYear();
 </footer>
 <style>
     footer {
-        margin: 4rem 0;
+        margin: 3.5rem 0 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(253, 235, 243, 0.08);
     }
 
     ul.icons {
         cursor: default;
         list-style: none;
         padding: 0;
+        margin: 0 0 1.25rem;
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
-        gap: 0.5rem;
+        gap: 0.55rem;
     }
 
     ul.icons li {
@@ -42,25 +45,29 @@ const year = new Date().getFullYear();
     }
 
     small {
-        font-family: 'Josefin Sans', sans-serif; 
+        font-family: 'Josefin Sans', sans-serif;
+        font-size: 0.82rem;
+        color: rgba(253, 235, 243, 0.5);
     }
 
     small a {
-        color: #375a7f;
+        color: #c9b8d8;
         text-decoration: none;
+        transition: color 0.18s ease;
+    }
+
+    small a:hover {
+        color: #78c2ad;
     }
 
     @media only screen and (max-width: 600px) {
         ul.icons {
             gap: 0.5rem 0.45rem;
-            /* space before the copyright line */
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
         }
 
         footer {
-            /* a bit less space above the icon row than desktop (4rem) */
             margin-top: 2.5rem;
-            /* room above home indicator on notched phones */
             padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
         }
     }

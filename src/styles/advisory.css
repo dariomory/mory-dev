@@ -14,23 +14,20 @@
  */
 
 .advisory h1 {
-	font-size: 1.5em;
-	text-decoration: underline #375a7f;
-	text-decoration-thickness: 4px;
-	text-underline-offset: 6px;
-	margin: 0.83em 0 0;
+	font-size: 1.75rem;
+	margin: 0 0 0.75rem;
 }
 
 .advisory h2 {
 	font-family: 'Josefin Sans', sans-serif;
-	font-size: 1.15em;
+	font-size: 1.1rem;
 	text-decoration: none;
 	color: #fdebf3;
-	margin: 2em 0 0;
+	margin: 2.25rem 0 0.6rem;
 }
 
 .advisory .lede {
-	font-size: 1.05em;
+	font-size: 1.04rem;
 	color: #fdebf3;
 }
 
@@ -41,10 +38,10 @@
 	align-items: center;
 	gap: 0.6em;
 	margin: 1.1em 0 0;
-	padding: 0.55em 0.9em;
-	border: 1px solid rgba(120, 194, 173, 0.28);
+	padding: 0.6em 0.95em;
+	border: 1px solid rgba(120, 194, 173, 0.24);
 	border-radius: 10px;
-	background: linear-gradient(160deg, rgba(120, 194, 173, 0.08), rgba(88, 73, 102, 0.12));
+	background: rgba(120, 194, 173, 0.05);
 	text-indent: 0;
 	text-align: left;
 	color: #fdebf3;

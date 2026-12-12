@@ -9,7 +9,7 @@ const SUBSTACK_URL = 'https://morydev.substack.com';
 <section class="newsletter" aria-label="Newsletter signup">
     <h2>Newsletter</h2>
     <p class="newsletter-text">
-        New posts on AI engineering and software leadership, straight to your inbox.
+        Occasional notes on AI engineering and building software teams.
     </p>
     <form action={`${SUBSTACK_URL}/api/v1/free?nojs=true`} method="post" target="_blank">
         <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" />
@@ -21,46 +21,43 @@ const SUBSTACK_URL = 'https://morydev.substack.com';
 </section>
 <style>
     .newsletter {
-        margin: 2.5rem 0;
-        padding: 1.25rem 1.25rem 1rem;
-        background: rgba(253, 235, 243, 0.04);
-        border: 1px solid rgba(253, 235, 243, 0.08);
-        border-radius: 14px;
-        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
-        text-align: center;
+        margin: 2.75rem 0 0;
+        padding: 1.35rem 1.35rem 1.15rem;
+        background: rgba(253, 235, 243, 0.025);
+        border: 1px solid rgba(253, 235, 243, 0.09);
+        border-radius: 12px;
+        text-align: left;
     }
 
     h2 {
-        margin-top: 0;
+        margin: 0 0 0.35rem;
     }
 
     .newsletter-text {
-        text-indent: 0;
-        text-align: center;
+        margin: 0;
+        font-size: 0.92rem;
         color: #c9b8d8;
     }
 
     form {
         display: flex;
         gap: 0.5rem;
-        justify-content: center;
-        margin: 1rem 0 0.5rem;
+        margin: 1rem 0 0.65rem;
     }
 
     input {
         flex: 1;
         min-width: 0;
-        max-width: 220px;
-        background: rgba(30, 30, 46, 0.6);
-        border: 1px solid rgba(253, 235, 243, 0.15);
+        background: rgba(20, 20, 32, 0.55);
+        border: 1px solid rgba(253, 235, 243, 0.14);
         border-radius: 8px;
         color: #fdebf3;
         font: 400 14px 'Josefin Sans', sans-serif;
-        padding: 8px 12px;
+        padding: 9px 12px;
     }
 
     input::placeholder {
-        color: rgba(253, 235, 243, 0.4);
+        color: rgba(253, 235, 243, 0.38);
     }
 
     input:focus-visible {
@@ -69,26 +66,26 @@ const SUBSTACK_URL = 'https://morydev.substack.com';
     }
 
     button {
-        background: rgba(0, 0, 0, 0);
-        border: 2px solid #78c2ad;
+        background: transparent;
+        border: 1px solid rgba(120, 194, 173, 0.65);
         border-radius: 8px;
-        color: #fdebf3;
+        color: #78c2ad;
         font: 600 14px 'Josefin Sans', sans-serif;
-        padding: 8px 16px;
-        transition: background-color 0.3s, color 0.3s;
+        padding: 9px 16px;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
     button:hover {
         background-color: #78c2ad;
+        border-color: #78c2ad;
         color: #1e1e2e;
         cursor: pointer;
     }
 
     .newsletter-alt {
-        text-indent: 0;
-        text-align: center;
-        font-size: 0.8em;
-        margin-bottom: 0;
+        font-size: 0.82rem;
+        color: rgba(253, 235, 243, 0.55);
+        margin: 0;
     }
 
     .newsletter-alt a {
@@ -105,10 +102,6 @@ const SUBSTACK_URL = 'https://morydev.substack.com';
         form {
             flex-direction: column;
             align-items: stretch;
-        }
-
-        input {
-            max-width: none;
         }
     }
 </style>

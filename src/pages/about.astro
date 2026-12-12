@@ -12,7 +12,6 @@ import {
 	software,
 } from '../utils/identity';
 import * as si from 'simple-icons';
-import ProfileScanner from '../components/ProfileScanner.astro';
 import Faq from '../components/Faq.astro';
 
 const n = await contentCounts();
@@ -274,8 +273,6 @@ const facts: Fact[] = [
 		<a href="/books/">{numberWord(n.books)} books</a>.
 	</p>
 
-	<ProfileScanner />
-
 	<h2>At a glance</h2>
 	<dl class="facts">
 		{facts.map((f) => (
@@ -329,7 +326,7 @@ const facts: Fact[] = [
 
 	<h2>What I do</h2>
 	<p>
-		Four kinds of problem come up again and again, and they are the ones I take on.
+		Most of the work I take on falls into four areas.
 	</p>
 	<p>
 		<strong>Taking AI products past the demo.</strong> A prototype that answers well in a
@@ -375,7 +372,7 @@ const facts: Fact[] = [
 		<a href="/works/">Works</a>.
 	</p>
 
-	<h2>Software built by Dario Mory</h2>
+	<h2>Software</h2>
 	<p>
 		{titleCaseNumber(software.length)} products I design, build and release myself under mory.dev — most free and
 		open source, two commercial. Each name links to its page here; the domain links to the
@@ -409,20 +406,15 @@ const facts: Fact[] = [
 				<span class="prompt">$</span> <a href="/apps/">open ./apps</a><span class="cursor" aria-hidden="true"></span>
 			</p>
 		</div>
-		<div class="scanlines" aria-hidden="true"></div>
 	</div>
 
-	<h2>Writing and speaking</h2>
+	<h2>Writing</h2>
 	<p>
 		{titleCaseNumber(n.books)} books — <a href="/books/klm-code/">The KLM Code</a>, on tech, power and politics
 		inside a national carrier, and
 		<a href="/books/building-bots-and-scrapers-with-python/">Building Bots and Scrapers
-		with Python</a>. Articles on AI engineering, reverse engineering and leadership are
-		collected under <a href="/posts/">Posts</a>.
-	</p>
-	<p>
-		I speak at conferences on AI engineering and software leadership. Organising an event?
-		<a href="mailto:dario@mory.dev?subject=Speaking%20inquiry">Get in touch</a>.
+		with Python</a>. Notes and articles on AI engineering, reverse engineering and software
+		teams are collected under <a href="/posts/">Posts</a>.
 	</p>
 
 	<h2>Questions</h2>
@@ -446,23 +438,20 @@ const facts: Fact[] = [
 </Layout>
 <style>
 	h1 {
-		font-size: 1.5em;
-		text-decoration: underline #375a7f;
-		text-decoration-thickness: 4px;
-		text-underline-offset: 6px;
-		margin: 0.83em 0 0;
+		font-size: 1.75rem;
+		margin: 0 0 0.75rem;
 	}
 
 	h2 {
 		font-family: 'Josefin Sans', sans-serif;
-		font-size: 1.15em;
+		font-size: 1.1rem;
 		text-decoration: none;
 		color: #fdebf3;
-		margin: 2em 0 0;
+		margin: 2.25rem 0 0.6rem;
 	}
 
 	.lede {
-		font-size: 1.05em;
+		font-size: 1.04rem;
 		color: #fdebf3;
 	}
 
@@ -556,15 +545,13 @@ const facts: Fact[] = [
 		text-indent: 0;
 	}
 
-	/* A framed spec panel rather than a plain list — this is the block a reader
-	   scans first, so it earns the weight. */
+	/* Minimal spec panel */
 	.facts {
-		margin: 1em 0 0;
-		padding: 0.3em 0;
-		border: 1px solid rgba(120, 194, 173, 0.28);
-		border-radius: 14px;
-		background:
-			linear-gradient(160deg, rgba(120, 194, 173, 0.07), rgba(88, 73, 102, 0.12));
+		margin: 0.9rem 0 0;
+		padding: 0.25em 0;
+		border: 1px solid rgba(253, 235, 243, 0.1);
+		border-radius: 12px;
+		background: rgba(253, 235, 243, 0.025);
 		text-align: left;
 	}
 
@@ -645,17 +632,14 @@ const facts: Fact[] = [
 		white-space: nowrap;
 	}
 
-	/* CRT panel. Everything here is decoration over real, crawlable markup — the
-	   product names and taglines are ordinary links underneath. */
+	/* Minimal terminal listing over real, crawlable markup. */
 	.term {
 		position: relative;
-		margin: 1.1em 0 0;
-		border: 1px solid rgba(120, 194, 173, 0.32);
+		margin: 1rem 0 0;
+		border: 1px solid rgba(253, 235, 243, 0.1);
 		border-radius: 10px;
-		background: #0f1417;
+		background: #141620;
 		overflow: hidden;
-		box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.35);
-		animation: term-flicker 9s steps(1) infinite;
 	}
 
 	.term-bar {
@@ -686,12 +670,11 @@ const facts: Fact[] = [
 	}
 
 	.term-body {
-		padding: 0.9em 1em 1em;
+		padding: 0.95em 1.05em 1.05em;
 		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 		font-size: 0.78em;
 		line-height: 1.7;
 		color: #9fe6d2;
-		text-shadow: 0 0 6px rgba(120, 194, 173, 0.35);
 		text-align: left;
 	}
 
@@ -772,31 +755,6 @@ const facts: Fact[] = [
 		background: #78c2ad;
 		vertical-align: -0.15em;
 		animation: term-cursor 1.1s steps(1) infinite;
-	}
-
-	.scanlines {
-		position: absolute;
-		inset: 0;
-		pointer-events: none;
-		background: repeating-linear-gradient(
-			to bottom,
-			rgba(0, 0, 0, 0) 0px,
-			rgba(0, 0, 0, 0) 2px,
-			rgba(0, 0, 0, 0.16) 3px,
-			rgba(0, 0, 0, 0.16) 4px
-		);
-	}
-
-	/* Two brief dips per nine seconds — nowhere near the three-per-second
-	   threshold that makes flashing a seizure risk. */
-	@keyframes term-flicker {
-		0%, 22%   { opacity: 1; }
-		22.6%     { opacity: 0.82; }
-		23.2%     { opacity: 1; }
-		68%       { opacity: 1; }
-		68.5%     { opacity: 0.88; }
-		69%       { opacity: 1; }
-		100%      { opacity: 1; }
 	}
 
 	@keyframes term-cursor {

@@ -4,8 +4,8 @@ import Card from '../components/Card.astro';
 import { logoTransitionName } from '../utils/transitionName';
 const allProjects = await Astro.glob('../pages/projects/*.md');
 const allContributions = await Astro.glob('../pages/contributions/*.md');
-const pageTitle = "Projects & Open-Source Contributions — Dario Mory";
-const description = "Projects and open-source contributions led by Dario Mory — from KLM's airport operations platform to the EU Single Digital Gateway.";
+const pageTitle = "Works — Dario Mory";
+const description = "Selected client projects and open-source contributions, from KLM's airport operations platform to the EU Single Digital Gateway.";
 
 const siteUrl = Astro.site?.href.replace(/\/$/, '') ?? 'https://www.mory.dev';
 
@@ -48,27 +48,12 @@ const breadcrumbSchema = {
     pageTitle={pageTitle}
     description={description}
     canonicalPath="/works/"
-    preloadImage="/works-hero.webp"
     jsonLd={[itemListSchema, breadcrumbSchema]}
 >
-    <div class="gif">
-        <div class="raccoon-frame">
-            <span class="frame-loader" aria-hidden="true"></span>
-            <img
-                width="800"
-                height="450"
-                alt="Illustration for the Works page"
-                src="/works-hero.webp"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-            />
-        </div>
-    </div>
     <h1>Works</h1>
     <p class="intro">
-        Client projects and open-source contributions by Dario Mory, from
-        <a href="/projects/klm-airport-slot-management-automation/">KLM's airport operations stack</a> and
+        Selected client projects and open-source contributions—from
+        <a href="/projects/klm-airport-slot-management-automation/">KLM’s airport operations stack</a> and
         the <a href="/projects/sdg-cms-api-development/">EU Single Digital Gateway</a> to startups across
         Europe and the US. Software released under mory.dev is listed separately in <a href="/apps/">Apps</a>.
     </p>
@@ -95,12 +80,8 @@ const breadcrumbSchema = {
 </Layout>
 <style>
     h1 {
-        font-size: 1.8em;
-        text-decoration: underline #375a7f;
-        text-decoration-thickness: 4px;
-        text-underline-offset: 6px;
-        margin-top: 0;
-        margin-bottom: 0.6rem;
+        font-size: 1.75rem;
+        margin: 0 0 0.6rem;
     }
 
     .intro {
